@@ -1,0 +1,22 @@
+{% extends 'base.html'%}
+{% block content%}
+<h1 style="text-align:center;" class="pt-4">SCHOOL LIST</h1>
+
+
+<div class="card  mx-auto" style="width:400px;">
+  <div class="card-body" style="color:black;">
+
+      <ul>
+     {% for i in schools %}
+    <li><a href="{% url 'detail' i.id %}"> {{i.name}} </li> <br>
+    {% endfor %}
+</ul>
+
+
+  </div>
+</div>
+
+
+
+
+{% endblock %}

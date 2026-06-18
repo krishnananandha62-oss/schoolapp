@@ -1,0 +1,47 @@
+{% extends 'base.html'%}
+{% block content%}
+<h3 style="text-align:center;" class="pt-3">School Details</h3>
+
+
+  <table class="table table-bordered  mx-auto" style="color:#fff0f5; width:50% ">
+    <tr>
+      <td>NAME</td>
+      <td>{{detail.name}}</td>
+    </tr>
+
+    <tr>
+      <td>PRINCIPAL</td>
+      <td>{{detail.principal}}</td>
+    </tr>
+
+    <tr>
+      <td>LOCATION</td>
+      <td>{{detail.location}}</td>
+    </tr>
+  </table>
+<div class="text-center">
+{% if user.is_authenticated %}
+  {% if can_join == True %}
+    <a href="{% url 'studentjoin' detail.id %}" class="btn btn-light  btn-outline-primary">Join</a>
+  {% endif %}
+
+  {% if is_student == True %}
+
+
+    <a href="{% url 'leavenow' %}" class="btn btn-light  btn-outline-primary">Leave now</a>
+
+  {% endif %}
+</div>
+{% else %}
+<div class="mx-auto">
+  {% for i in detail.students.all %}
+         <ul>
+           <li> NAME : {{i.name}}</li>
+           <li>AGE : {{i.age}}</li>
+           <li>PLACE : {{i.place}}</li>
+         </ul>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html'%}
+{% load crispy_forms_tags %}
+{% block content %}
+<h3 style="text-align:center;" class="pt-3">STUDENT JOIN</h3>
+<div>
+
+<form  method="POST"  class="w-25 mx-auto p-3">
+
+    {% csrf_token %}
+     {{ form|crispy }}
+     <div style="text-align:center;" >
+      <button type="submit " class="btn btn-primary " >submit</button>
+ </div>
+
+</form>
+</div>
+
+{% endblock %}
